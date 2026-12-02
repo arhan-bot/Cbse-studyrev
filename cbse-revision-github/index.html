@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CBSE Revision</title>
+<meta name="theme-color" content="#f4f5f7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CBSE Revision">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<script>
+/* First-paint theme only. The real setting lives in IndexedDB; this is a cache of it. */
+try {
+  var t = localStorage.getItem('theme-cache');
+  if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  document.documentElement.dataset.theme = t;
+  var s = parseFloat(localStorage.getItem('text-scale-cache'));
+  if (s) document.documentElement.style.setProperty('--text-scale', s);
+} catch (e) {}
+</script>
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/layout.css">
+<link rel="stylesheet" href="styles/components.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="app">
+  <nav class="sidebar" id="sidebar" aria-label="Main navigation"></nav>
+  <main id="main" class="main" tabindex="-1"></main>
+  <nav class="tabbar" id="tabbar" aria-label="Quick navigation"></nav>
+</div>
+
+<dialog id="more-sheet" class="sheet" aria-label="All sections">
+  <div class="sheet-head">
+    <h2>All sections</h2>
+    <button type="button" class="btn-quiet" id="more-close" aria-label="Close">Close</button>
+  </div>
+  <div id="more-list" class="sheet-list"></div>
+</dialog>
+
+<div id="banner-region" class="banner-region" role="status" aria-live="polite"></div>
+
+<noscript><p style="padding:2rem">This app needs JavaScript to run. If you opened this file from a preview (Files, Mail, Messages), open it in Safari instead.</p></noscript>
+<div id="boot-msg" hidden style="padding:1.5rem;font-family:-apple-system,sans-serif;line-height:1.5"></div>
+<script>
+/* Start-up watchdog: if the app has not started after a few seconds, say why instead of showing a blank page. */
+(function () {
+  var errors = [];
+  window.addEventListener('error', function (e) { errors.push(e.message + (e.lineno ? ' (line ' + e.lineno + ')' : '')); });
+  window.addEventListener('unhandledrejection', function (e) { errors.push(String(e.reason && e.reason.message || e.reason)); });
+  setTimeout(function () {
+    if (window.__appStarted) return;
+    var box = document.getElementById('boot-msg');
+    box.hidden = false;
+    box.innerHTML = '<h2>The app did not start</h2><p>Possible reasons: the file was opened in a preview that blocks scripts (open it in Safari instead), or this browser blocked something the app needs.</p>' +
+      '<p><strong>Details:</strong> ' + (errors.length ? errors.join('; ').replace(/</g, '&lt;') : 'no error was reported') + '</p>';
+  }, 5000);
+})();
+</script>
+<script type="module" src="shell/app.js"></script>
+</body>
+</html>
