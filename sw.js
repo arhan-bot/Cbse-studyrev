@@ -1,5 +1,5 @@
 // Bump CACHE_VERSION whenever any precached file changes.
-const CACHE_VERSION = 'v7';
+const CACHE_VERSION = 'v8';
 const CACHE = `cbse-revision-${CACHE_VERSION}`;
 
 const PRECACHE = [
@@ -44,6 +44,12 @@ const PRECACHE = [
   'ai/generate.js',
   'data/imports.js',
   'data/export.js',
+  'data/notes.js',
+  'shell/note-text.js',
+  'shell/ink-draw.js',
+  'modules/ink-editor.js',
+  'modules/diagram-editor.js',
+  'modules/notes.js',
   'modules/pdf-import.js',
   'modules/import.js',
   'icons/icon.svg',

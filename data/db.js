@@ -1,6 +1,6 @@
 // IndexedDB layer. All schema changes go through MIGRATIONS so upgrades never drop data.
 export const DB_NAME = 'cbse-revision';
-export const DB_VERSION = 4;
+export const DB_VERSION = 5;
 
 // Each migration only ADDS stores or indexes. Never delete or recreate a store with data in it.
 const MIGRATIONS = {
@@ -42,6 +42,12 @@ const MIGRATIONS = {
     db.createObjectStore('importFiles', { keyPath: 'id' });
     db.createObjectStore('extracts', { keyPath: 'id' }).createIndex('byImport', 'importId');
     db.createObjectStore('drafts', { keyPath: 'id' });
+  },
+  // Phase 5: notes (typed text, handwriting, images and diagrams in blocks). Only adds a store.
+  5(db) {
+    const notes = db.createObjectStore('notes', { keyPath: 'id' });
+    notes.createIndex('bySubject', 'subjectId');
+    notes.createIndex('byChapter', 'chapterId');
   },
 };
 

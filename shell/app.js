@@ -9,6 +9,7 @@ import { renderSubjects } from '../modules/subjects.js';
 import { renderChapters } from '../modules/chapters.js';
 import { renderFlashcards } from '../modules/flashcards.js';
 import { renderData } from '../modules/import.js';
+import { renderNotes } from '../modules/notes.js';
 import { renderPlaceholder } from '../modules/placeholder.js';
 
 const main = document.getElementById('main');
@@ -23,6 +24,7 @@ const RENDERERS = {
   chapters: renderChapters,
   flashcards: renderFlashcards,
   data: renderData,
+  notes: renderNotes,
   settings: renderSettings,
 };
 

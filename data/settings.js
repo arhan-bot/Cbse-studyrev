@@ -9,6 +9,7 @@ export const DEFAULTS = {
   cardFontSize: 'medium', // 'small' | 'medium' | 'large' | 'xlarge'
   cardAlign: 'left',      // 'left' | 'center'
   aiProvider: 'auto',     // 'auto' | provider id
+  inkPenOnly: false,      // handwriting: ignore finger and palm, draw with Pencil or mouse only
 };
 
 let cache = { ...DEFAULTS };

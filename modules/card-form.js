@@ -3,6 +3,7 @@ import { createCard, updateCard, prepareImage, FORMATS, SOURCES } from '../data/
 import { getSetting } from '../data/settings.js';
 import { renderRich } from '../shell/math.js';
 import { esc } from '../shell/util.js';
+import { openDrawDialog } from './ink-editor.js';
 
 const opts = (items, selected, blank) =>
   (blank ? `<option value="">${esc(blank)}</option>` : '') +
@@ -72,6 +73,7 @@ export async function mountCardForm(el, { card = null, defaults = {}, onSaved = 
         <input id="f-image" type="file" accept="image/*">
         ${state.image ? `<div class="img-wrap"><img src="${state.image}" alt="Attached to this card"><button type="button" class="btn-small" id="img-remove">Remove image</button></div>` : ''}
       </div>` : `<div class="field"><button type="button" class="btn-small" id="img-add">Add an image</button></div>`}
+      <div class="field"><button type="button" class="btn-small" id="img-draw">${state.image ? 'Draw a picture instead' : 'Draw a picture'}</button></div>
       <div class="field"><label for="f-answer">Answer</label>
         <textarea id="f-answer" rows="${state.format === 'long' || state.format === 'numerical' ? 7 : 3}">${esc(state.answer)}</textarea>
         <div class="preview" id="pv-answer"></div></div>
@@ -127,6 +129,12 @@ export async function mountCardForm(el, { card = null, defaults = {}, onSaved = 
     q('#f-source').addEventListener('change', async (e) => { state.source = e.target.value; await draw(); scheduleSave(); });
     q('#img-add')?.addEventListener('click', () => { state.showImage = true; state.image = state.image || null; el.querySelector('#img-add').replaceWith(Object.assign(document.createElement('input'), { type: 'file', accept: 'image/*', id: 'f-image' })); wireImage(); });
     wireImage();
+    q('#img-draw')?.addEventListener('click', async () => {
+      if (state.image && !confirm('Replace the current image with a new drawing?')) return;
+      const url = await openDrawDialog();
+      if (!url) return;
+      state.image = url; await draw(); scheduleSave();
+    });
     q('#img-remove')?.addEventListener('click', async () => { state.image = null; await draw(); scheduleSave(); });
     el.querySelector('form').addEventListener('submit', async (e) => {
       e.preventDefault();
